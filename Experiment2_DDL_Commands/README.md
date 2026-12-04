@@ -105,123 +105,213 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+Insert all products from Discontinued_products into Products.
+
+Table attributes are ProductID, ProductName, Price, Stock
 
 ```sql
--- Paste your SQL code below for Question 1
+INSERT INTO Products (ProductID, ProductName, Price, Stock)
+SELECT ProductID, ProductName, Price, Stock
+FROM Discontinued_products;
 ```
 
 **Output:**
+<img width="1241" height="905" alt="image" src="https://github.com/user-attachments/assets/c8c9dd3b-5546-4ff6-a404-84e104bfacc5" />
 
-![Output1](output.png)
 
 **Question 2**
 ---
--- Paste Question 2 here
+Insert the below data into the Customers table, allowing the City and ZipCode columns to take their default values.
+
+CustomerID  Name          Address
+----------  ------------  ----------
+304         Peter Parker  Spider St      
+
+Note: The City and ZipCode columns will use their default values.
 
 ```sql
--- Paste your SQL code below for Question 2
+INSERT INTO Customers (CustomerID, Name, Address)
+VALUES (304, 'Peter Parker', 'Spider St');
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1247" height="901" alt="image" src="https://github.com/user-attachments/assets/58dc2cfc-cd6d-49bd-8b10-5a2229763441" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Create a table named Invoices with the following constraints:
+
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+DueDate as DATE should be greater than the InvoiceDate.
+Amount as REAL should be greater than 0.
 
 ```sql
--- Paste your SQL code below for Question 3
+CREATE TABLE Invoices (
+    InvoiceID INTEGER PRIMARY KEY,
+    InvoiceDate DATE,
+    DueDate DATE CHECK (DueDate > InvoiceDate),
+    Amount REAL CHECK (Amount > 0)
+);
 ```
 
 **Output:**
+<img width="1237" height="913" alt="image" src="https://github.com/user-attachments/assets/40e50797-adad-47b2-b175-aacbe8a54621" />
 
-![Output3](output.png)
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL Query  to add attribute ISBN as varchar(30) and domain_dept as varchar(30) in the table 'books'
 
 ```sql
--- Paste your SQL code below for Question 4
+ALTER TABLE books ADD COLUMN ISBN varchar(30);
+
+ALTER TABLE books ADD COLUMN domain_dept varchar(30);
 ```
 
 **Output:**
+<img width="1271" height="910" alt="image" src="https://github.com/user-attachments/assets/3476753a-8cc6-473a-9868-d9f5e84156a0" />
 
-![Output4](output.png)
 
 **Question 5**
 ---
--- Paste Question 5 here
+Create a new table named item with the following specifications and constraints:
+item_id as TEXT and as primary key.
+item_desc as TEXT.
+rate as INTEGER.
+icom_id as TEXT with a length of 4.
+icom_id is a foreign key referencing com_id in the company table.
+The foreign key should cascade updates and deletes.
+item_desc and rate should not accept NULL.
 
 ```sql
--- Paste your SQL code below for Question 5
+CREATE TABLE item (
+    item_id TEXT PRIMARY KEY,
+    item_desc TEXT NOT NULL,
+    rate INTEGER NOT NULL,
+    icom_id TEXT CHECK (LENGTH(icom_id) = 4),
+    FOREIGN KEY (icom_id)
+        REFERENCES company(com_id)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
 ```
 
 **Output:**
+<img width="1207" height="893" alt="image" src="https://github.com/user-attachments/assets/872deb82-84a8-48cb-9be0-3534fe469487" />
 
-![Output5](output.png)
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL Query for inserting the below values in the table Customers
+
+ID               NAME             AGE  ADDRESS     SALARY      
+---------------  ---------------  ---  ----------  ----------  
+1                Ramesh           32   Ahmedabad   2000
+2                Khilan           25   Delhi       1500
+3                Kaushik          23   Kota        2000
 
 ```sql
--- Paste your SQL code below for Question 6
+INSERT INTO Customers (ID, NAME, AGE, ADDRESS, SALARY)
+VALUES
+(1, 'Ramesh', 32, 'Ahmedabad', 2000),
+(2, 'Khilan', 25, 'Delhi', 1500),
+(3, 'Kaushik', 23, 'Kota', 2000);
 ```
 
 **Output:**
+<img width="1207" height="892" alt="image" src="https://github.com/user-attachments/assets/edef3631-a864-4d67-89a9-d06ee6c7145c" />
 
-![Output6](output.png)
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query for adding a new column named "email" with the datatype VARCHAR(100) to the  table "customer" 
+
+Sample table: customer
+
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
 
 ```sql
--- Paste your SQL code below for Question 7
+ALTER TABLE customer
+ADD COLUMN email VARCHAR(100);
 ```
 
 **Output:**
+<img width="1207" height="900" alt="image" src="https://github.com/user-attachments/assets/e09e0f50-d732-4b1a-b5b3-d6627032cdf9" />
 
-![Output7](output.png)
 
 **Question 8**
 ---
--- Paste Question 8 here
+Create a table named Attendance with the following constraints:
+AttendanceID as INTEGER should be the primary key.
+EmployeeID as INTEGER should be a foreign key referencing Employees(EmployeeID).
+AttendanceDate as DATE.
+Status as TEXT should be one of 'Present', 'Absent', 'Leave'.
 
 ```sql
--- Paste your SQL code below for Question 8
+CREATE TABLE Attendance (
+    AttendanceID INTEGER PRIMARY KEY,
+    EmployeeID INTEGER,
+    AttendanceDate DATE,
+    Status TEXT CHECK (Status IN ('Present', 'Absent', 'Leave')),
+    FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID)
+);
 ```
 
 **Output:**
-
-![Output8](output.png)
+<img width="1310" height="913" alt="image" src="https://github.com/user-attachments/assets/ceb0b435-0577-45e5-a106-ea16a0965e8e" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Create a table named Invoices with the following constraints:
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+Amount as REAL should be greater than 0.
+DueDate as DATE should be greater than the InvoiceDate.
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 
 ```sql
--- Paste your SQL code below for Question 9
+CREATE TABLE Invoices (
+    InvoiceID INTEGER PRIMARY KEY,
+    InvoiceDate DATE,
+    Amount REAL CHECK (Amount > 0),
+    DueDate DATE CHECK (DueDate > InvoiceDate),
+    OrderID INTEGER,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1312" height="820" alt="image" src="https://github.com/user-attachments/assets/71745fb6-6398-4327-add5-54a30104be6a" />
+
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Create a table named Locations with the following columns:
+
+LocationID as INTEGER
+LocationName as TEXT
+Address as TEXT
 
 ```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE Locations (
+    LocationID INTEGER,
+    LocationName TEXT,
+    Address TEXT
+);
 ```
 
 **Output:**
+<img width="1217" height="917" alt="image" src="https://github.com/user-attachments/assets/1a6c6d1a-4a8b-4db5-9a7e-5bccb3249e32" />
 
-![Output10](output.png)
 
 
 ## RESULT
